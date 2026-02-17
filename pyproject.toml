@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omni-ollama-envgen"
+version = "0.1.0"
+description = "OMNI-EPIC-style recursive environment generation using Ollama"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "OpenEnd Project"}
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "gymnasium>=0.29.0",
+    "ollama>=0.4.0",
+    "requests>=2.28.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-timeout>=2.0.0",
+]
+
+[project.scripts]
+omni-loop = "omni.loop:main"
+omni-inspect = "scripts.inspect_archive:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"

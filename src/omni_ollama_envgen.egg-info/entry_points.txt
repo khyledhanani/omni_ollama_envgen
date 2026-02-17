@@ -1,0 +1,3 @@
+[console_scripts]
+omni-inspect = scripts.inspect_archive:main
+omni-loop = omni.loop:main

@@ -1,0 +1,2064 @@
+================================================================================
+OMNI ENVIRONMENT GENERATION LOG
+Exported: 2026-02-10 17:07:41
+Total Environments: 34
+================================================================================
+
+SUMMARY
+----------------------------------------
+Trained:        34
+Failed:         0
+Avg Success:    100.0%
+
+================================================================================
+ENVIRONMENT #1
+================================================================================
+
+ID:          a47e5aec
+Name:        simple_maze
+Description: A simple maze with walls and a goal
+Status:      trained
+Created:     2026-02-06 18:20:43
+
+Grid Size:   7x7
+Max Steps:   100
+Obs Type:    full_grid
+Entities:    7 total
+  - goal: 1
+  - wall: 6
+
+Grid Layout:
+┌───────────────┐
+│ · · W · · · · │
+│ · A W · · · · │
+│ · · W · · · · │
+│ · · · · · · · │
+│ · · · · W · · │
+│ · · · · W X · │
+│ · · · · W · · │
+└───────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.9200
+  Steps to Goal:   8.0
+  Training Time:   0.04s
+  Learning Prog:   1.000
+
+Novelty Score:     1.000
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  step_penalty: -0.01
+
+Termination: reach_goal, max_steps
+
+================================================================================
+ENVIRONMENT #2
+================================================================================
+
+ID:          4677bf3b
+Name:        key_door_labyrinth
+Description: Navigate through hazards and doors to reach the goal. Collect keys to open matching colored doors.
+Status:      trained
+Created:     2026-02-06 18:21:34
+
+Grid Size:   8x8
+Max Steps:   150
+Obs Type:    full_grid
+Entities:    20 total
+  - door: 2
+  - goal: 1
+  - hazard: 2
+  - key: 2
+  - moving_obstacle: 1
+  - wall: 12
+
+Grid Layout:
+┌─────────────────┐
+│ W · · · O · · W │
+│ W A · · · b · W │
+│ W · r · · · · W │
+│ W · · R · · B W │
+│ H · · · · · · H │
+│ W · · · · · · W │
+│ W · · · · · X · │
+│ W · · · · · · · │
+└─────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     1.4600
+  Steps to Goal:   14.0
+  Training Time:   0.14s
+  Learning Prog:   1.000
+
+Novelty Score:     0.679
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.20
+  open_door: +0.10
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.05
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #3
+================================================================================
+
+ID:          813b38e0
+Name:        moving_hazard_labyrinth
+Description: Navigate through a maze with moving hazards and locked doors requiring keys
+Status:      trained
+Created:     2026-02-06 18:24:51
+
+Grid Size:   12x12
+Max Steps:   200
+Obs Type:    full_grid
+Entities:    20 total
+  - door: 2
+  - goal: 1
+  - hazard: 4
+  - key: 2
+  - moving_obstacle: 2
+  - wall: 9
+
+Grid Layout:
+┌─────────────────────────┐
+│ W W H · · · · · · · · · │
+│ · A W · · · · · · · b · │
+│ H · · W · · · · · · · · │
+│ · · · O W · · · · · · · │
+│ · · · · · W · · · · · · │
+│ · · · · · R W · · · · · │
+│ · · · · · · B W · · · · │
+│ · · · · · · · O W · · · │
+│ · · · · · · · · · · · · │
+│ · · · · · · · · · · · H │
+│ · r · · · · · · · · X · │
+│ · · · · · · · · · H · · │
+└─────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.7400
+  Steps to Goal:   51.0
+  Training Time:   0.34s
+  Learning Prog:   1.000
+
+Novelty Score:     0.596
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.30
+  open_door: +0.20
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.05
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #4
+================================================================================
+
+ID:          f38aa7e1
+Name:        circular_key_race
+Description: Navigate a circular maze with keys and hazards to reach the goal
+Status:      trained
+Created:     2026-02-06 18:26:46
+
+Grid Size:   9x9
+Max Steps:   150
+Obs Type:    full_grid
+Entities:    16 total
+  - door: 1
+  - goal: 1
+  - hazard: 4
+  - key: 1
+  - moving_obstacle: 1
+  - wall: 8
+
+Grid Layout:
+┌───────────────────┐
+│ · · · W X W · · · │
+│ · · · · · · · · · │
+│ · · H · O · H · · │
+│ · W · · · · · W · │
+│ r · · · R · · · · │
+│ · W · · · · · W · │
+│ · · H · · · H · · │
+│ · · · · · · · · · │
+│ · · · W A W · · · │
+└───────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     1.3400
+  Steps to Goal:   16.0
+  Training Time:   0.18s
+  Learning Prog:   1.000
+
+Novelty Score:     0.564
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.30
+  open_door: +0.20
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.10
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #5
+================================================================================
+
+ID:          64e0fb15
+Name:        chambered_labyrinth
+Description: Navigate through chambers with moving hazards and key-door puzzles
+Status:      trained
+Created:     2026-02-06 18:31:33
+
+Grid Size:   12x12
+Max Steps:   200
+Obs Type:    full_grid
+Entities:    19 total
+  - door: 2
+  - goal: 1
+  - hazard: 1
+  - key: 2
+  - moving_obstacle: 1
+  - wall: 12
+
+Grid Layout:
+┌─────────────────────────┐
+│ · · · W · B · · · · · · │
+│ · A · W · · · · · · · · │
+│ · · · W · · · · b · · · │
+│ · · · W · · W W W W · · │
+│ · · · · H · · · · · · · │
+│ R · · · · O · · · · · · │
+│ · · · · · · W W W W · · │
+│ · · · · · · · · · · · · │
+│ · · r · · · · · · · · · │
+│ · · · · · · · · · · · · │
+│ · · · · · · · · · · X · │
+│ · · · · · · · · · · · · │
+└─────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     1.2000
+  Steps to Goal:   30.0
+  Training Time:   0.38s
+  Learning Prog:   1.000
+
+Novelty Score:     0.485
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.30
+  open_door: +0.20
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.05
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #6
+================================================================================
+
+ID:          46ddfe0a
+Name:        spiral_puzzle_maze
+Description: Navigate a spiral maze with moving hazards and colored doors requiring specific keys
+Status:      trained
+Created:     2026-02-06 18:41:49
+
+Grid Size:   11x11
+Max Steps:   200
+Obs Type:    full_grid
+Entities:    19 total
+  - door: 2
+  - goal: 1
+  - hazard: 4
+  - key: 2
+  - moving_obstacle: 2
+  - wall: 8
+
+Grid Layout:
+┌───────────────────────┐
+│ X · · · W · · · · · · │
+│ · H · · W · · · · H · │
+│ · · · · W · · · R · · │
+│ · · · O · · · · · · · │
+│ W W · · · · · · · · · │
+│ · · · · · A · · · · · │
+│ · · · · · · · · · · · │
+│ · · · · · · · O · · · │
+│ · · B · · · W · · · · │
+│ · H · · · · W · · H · │
+│ b · · · · · W · · · r │
+└───────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.7400
+  Steps to Goal:   26.0
+  Training Time:   0.24s
+  Learning Prog:   1.000
+
+Novelty Score:     0.482
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.30
+  open_door: +0.20
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.05
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #7
+================================================================================
+
+ID:          0578c900
+Name:        zigzag_labyrinth
+Description: Navigate a zigzag maze with colored doors, keys, and hazards requiring strategic pathfinding
+Status:      trained
+Created:     2026-02-06 18:42:22
+
+Grid Size:   9x9
+Max Steps:   150
+Obs Type:    full_grid
+Entities:    20 total
+  - door: 1
+  - goal: 1
+  - hazard: 2
+  - key: 1
+  - moving_obstacle: 1
+  - wall: 14
+
+Grid Layout:
+┌───────────────────┐
+│ · W · · · W · · · │
+│ · W · · · W · · · │
+│ · W · · · W · · · │
+│ · W · · H W · · · │
+│ A · r · R · O · X │
+│ · · · W H · · W · │
+│ · · · W · · · W · │
+│ · · · W · · · · · │
+│ · · · W · · · · · │
+└───────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     1.3400
+  Steps to Goal:   11.0
+  Training Time:   0.16s
+  Learning Prog:   1.000
+
+Novelty Score:     0.473
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.20
+  open_door: +0.30
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.05
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #8
+================================================================================
+
+ID:          bf07a6f2
+Name:        corridor_challenge
+Description: Navigate corridors with moving hazards and colored doors requiring keys
+Status:      trained
+Created:     2026-02-06 18:50:00
+
+Grid Size:   9x9
+Max Steps:   150
+Obs Type:    full_grid
+Entities:    20 total
+  - door: 2
+  - goal: 1
+  - hazard: 2
+  - key: 2
+  - moving_obstacle: 1
+  - wall: 12
+
+Grid Layout:
+┌───────────────────┐
+│ W · · · · · · · W │
+│ W · · · · · · X W │
+│ W · · · · · · · W │
+│ W r · · · · · B W │
+│ H · · · O · · · H │
+│ W · · R · · · · · │
+│ W · · · · · · · · │
+│ W A · · · b · · · │
+│ W · · · · · · · · │
+└───────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     1.3800
+  Steps to Goal:   12.0
+  Training Time:   0.12s
+  Learning Prog:   1.000
+
+Novelty Score:     0.444
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.20
+  open_door: +0.30
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.02
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #9
+================================================================================
+
+ID:          d48d19fc
+Name:        spider_maze
+Description: Navigate a maze with patrolling spider obstacles that require careful timing to avoid
+Status:      trained
+Created:     2026-02-06 18:53:59
+
+Grid Size:   12x12
+Max Steps:   200
+Obs Type:    full_grid
+Entities:    17 total
+  - door: 2
+  - goal: 1
+  - hazard: 4
+  - key: 2
+  - moving_obstacle: 2
+  - wall: 6
+
+Grid Layout:
+┌─────────────────────────┐
+│ H · · · · · · · · · · H │
+│ · r · · · · · · · · X · │
+│ · · W · · · · · · · · · │
+│ · · W O · · · · · · · · │
+│ · · W · · · · · · · · · │
+│ · · · · · R · · · · · · │
+│ · · · · · · B · · · · · │
+│ · · · · · · · · · W · · │
+│ · · · · · · · · O W · · │
+│ · · · · · · · · · W · · │
+│ · A · · · · · · · · b · │
+│ H · · · · · · · · · · H │
+└─────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     1.2400
+  Steps to Goal:   26.0
+  Training Time:   0.29s
+  Learning Prog:   1.000
+
+Novelty Score:     0.490
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.30
+  open_door: +0.20
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.05
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #10
+================================================================================
+
+ID:          da75f6ee
+Name:        corner_quest_maze
+Description: Navigate through hazards and locked doors to reach the goal in the opposite corner
+Status:      trained
+Created:     2026-02-06 18:59:03
+
+Grid Size:   9x9
+Max Steps:   150
+Obs Type:    full_grid
+Entities:    14 total
+  - door: 1
+  - goal: 1
+  - hazard: 2
+  - key: 1
+  - moving_obstacle: 2
+  - wall: 7
+
+Grid Layout:
+┌───────────────────┐
+│ · · · · W · · · · │
+│ · A · · W · O · · │
+│ · · · · W H · · · │
+│ · · · · W · · · · │
+│ · · · · W · R · · │
+│ · r · · W · · · · │
+│ · · · H W · · · · │
+│ · · O · · · · X · │
+│ · · · · · · · · · │
+└───────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.0400
+  Steps to Goal:   106.0
+  Training Time:   0.20s
+  Learning Prog:   1.000
+
+Novelty Score:     0.472
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.10
+  open_door: +0.20
+  hit_hazard: -0.30
+  hit_obstacle: -0.30
+  step_penalty: -0.01
+  wall_bump: -0.05
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #11
+================================================================================
+
+ID:          93b643cb
+Name:        river_crossing_challenge
+Description: Navigate across hazardous rivers and locked bridges to reach the goal
+Status:      trained
+Created:     2026-02-06 19:01:28
+
+Grid Size:   9x9
+Max Steps:   150
+Obs Type:    full_grid
+Entities:    17 total
+  - door: 2
+  - goal: 1
+  - hazard: 6
+  - key: 2
+  - wall: 6
+
+Grid Layout:
+┌───────────────────┐
+│ W · · · H · · · W │
+│ W b · · H · · · W │
+│ · · · · H · · · · │
+│ · · · · · · · · · │
+│ · A · B · R · X · │
+│ · · · · · · · · · │
+│ · · · · H · · · · │
+│ · · · · H · · r · │
+│ W · · · H · · · W │
+└───────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     1.1600
+  Steps to Goal:   14.0
+  Training Time:   0.09s
+  Learning Prog:   1.000
+
+Novelty Score:     0.490
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.20
+  open_door: +0.10
+  hit_hazard: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.05
+
+Termination: reach_goal, hit_hazard, max_steps
+
+================================================================================
+ENVIRONMENT #12
+================================================================================
+
+ID:          add0b91b
+Name:        key_door_challenge
+Description: Navigate through colored doors using matching keys while avoiding hazards
+Status:      trained
+Created:     2026-02-06 19:09:45
+
+Grid Size:   10x10
+Max Steps:   200
+Obs Type:    full_grid
+Entities:    17 total
+  - door: 2
+  - goal: 1
+  - hazard: 1
+  - key: 2
+  - moving_obstacle: 2
+  - wall: 9
+
+Grid Layout:
+┌─────────────────────┐
+│ · · · W · · · · · · │
+│ · A · W · · · · · · │
+│ · · · W · · · · r · │
+│ · · · W · · · O · · │
+│ · · · W · H · · · · │
+│ · · · W R · · · · · │
+│ · · · · · B W · · · │
+│ · · · · · · W · · O │
+│ · b · · · · W · X · │
+│ · · · · · · · · · · │
+└─────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     11.7600
+  Steps to Goal:   44.0
+  Training Time:   0.37s
+  Learning Prog:   1.000
+
+Novelty Score:     0.433
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +10.00
+  collect_key: +1.00
+  open_door: +2.00
+  hit_hazard: -5.00
+  hit_obstacle: -5.00
+  step_penalty: -0.01
+  wall_bump: -0.10
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #13
+================================================================================
+
+ID:          ee82604b
+Name:        central_fortress_challenge
+Description: Navigate through a fortress with colored doors, keys, and moving hazards to reach the central goal
+Status:      trained
+Created:     2026-02-06 19:27:23
+
+Grid Size:   11x11
+Max Steps:   200
+Obs Type:    full_grid
+Entities:    20 total
+  - door: 2
+  - goal: 1
+  - key: 2
+  - moving_obstacle: 1
+  - wall: 14
+
+Grid Layout:
+┌───────────────────────┐
+│ b · · W W W W W · · r │
+│ · · · · · · · · · · · │
+│ · W · · · · · · · W · │
+│ · · · · · · · · · · · │
+│ · · · R · · · B · · · │
+│ · · O · · X · · · · · │
+│ · · · · · · · · · · · │
+│ · · · · · · · · · · · │
+│ · W · · · · · · · W · │
+│ · · · · · · · · · · · │
+│ A · · W W W W W · · · │
+└───────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.6900
+  Steps to Goal:   29.0
+  Training Time:   0.12s
+  Learning Prog:   1.000
+
+Novelty Score:     0.525
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.20
+  open_door: +0.10
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.02
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #14
+================================================================================
+
+ID:          13af3cd5
+Name:        treasure_hunt_canyon
+Description: Navigate through a canyon with moving hazards and locked doors to find the treasure
+Status:      trained
+Created:     2026-02-06 19:37:44
+
+Grid Size:   10x10
+Max Steps:   150
+Obs Type:    full_grid
+Entities:    9 total
+  - door: 2
+  - goal: 1
+  - hazard: 2
+  - key: 2
+  - moving_obstacle: 2
+
+Grid Layout:
+┌─────────────────────┐
+│ · · · · · · · · · · │
+│ · r · · · · · · X · │
+│ · · H · · · · · · · │
+│ · · · · · R · · · · │
+│ · · · O · · · · · · │
+│ · · · · · · O · · · │
+│ · · · · · B · · · · │
+│ · · · · · · · H · · │
+│ · A · · · · · · b · │
+│ · · · · · · · · · · │
+└─────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     5.6600
+  Steps to Goal:   42.0
+  Training Time:   0.27s
+  Learning Prog:   1.000
+
+Novelty Score:     0.434
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +5.00
+  collect_key: +0.50
+  open_door: +1.00
+  hit_hazard: -2.00
+  hit_obstacle: -2.00
+  step_penalty: -0.02
+  wall_bump: -0.10
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #15
+================================================================================
+
+ID:          82454145
+Name:        spiral_key_challenge
+Description: Navigate a spiral maze with moving hazards and colored doors requiring keys
+Status:      trained
+Created:     2026-02-06 20:02:08
+
+Grid Size:   11x11
+Max Steps:   200
+Obs Type:    full_grid
+Entities:    17 total
+  - door: 1
+  - goal: 1
+  - hazard: 1
+  - key: 1
+  - moving_obstacle: 1
+  - wall: 12
+
+Grid Layout:
+┌───────────────────────┐
+│ · · · · · · · · · · · │
+│ · · · W W W W W W X · │
+│ · · · · · · · · · W · │
+│ · · · · · R · · r W · │
+│ · · · · O · · · · W · │
+│ · · · · · · · · · W · │
+│ · · · H · · · · · W · │
+│ · · · · · · · · W · · │
+│ · · · · · · · · · · · │
+│ · A · · · · · · · · · │
+│ · · · · · · · · · · · │
+└───────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     1.2000
+  Steps to Goal:   30.0
+  Training Time:   0.57s
+  Learning Prog:   1.000
+
+Novelty Score:     0.460
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.30
+  open_door: +0.20
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.05
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #16
+================================================================================
+
+ID:          b02b5240
+Name:        labyrinth_gauntlet
+Description: Navigate through a labyrinth with moving obstacles, colored doors, and hazards to reach the goal
+Status:      trained
+Created:     2026-02-06 20:05:33
+
+Grid Size:   9x9
+Max Steps:   200
+Obs Type:    full_grid
+Entities:    20 total
+  - door: 2
+  - goal: 1
+  - hazard: 1
+  - key: 2
+  - moving_obstacle: 2
+  - wall: 12
+
+Grid Layout:
+┌───────────────────┐
+│ W · W W W W W · W │
+│ · A · · · · · b · │
+│ · · · O H · · · · │
+│ · · · · · · · · · │
+│ · · · · · · · · · │
+│ · · · · · · · · · │
+│ · · · G · B · · · │
+│ · g · · · O · X · │
+│ W · W · W · W · W │
+└───────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     1.0800
+  Steps to Goal:   42.0
+  Training Time:   0.30s
+  Learning Prog:   1.000
+
+Novelty Score:     0.444
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.20
+  open_door: +0.30
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.05
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #17
+================================================================================
+
+ID:          bf93aac3
+Name:        river_crossing_challenge
+Description: Cross a hazardous river using keys to open bridges while avoiding moving obstacles
+Status:      trained
+Created:     2026-02-06 20:07:25
+
+Grid Size:   9x9
+Max Steps:   150
+Obs Type:    full_grid
+Entities:    15 total
+  - door: 2
+  - goal: 1
+  - key: 2
+  - moving_obstacle: 2
+  - wall: 8
+
+Grid Layout:
+┌───────────────────┐
+│ · · · · A · · · · │
+│ r · · · · · · · · │
+│ · · · · O · · · · │
+│ W W W W R W W W W │
+│ · · · · · · · · · │
+│ · · · · B · · · · │
+│ · · · · O · · · · │
+│ · · · · · · · · b │
+│ · · · · X · · · · │
+└───────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     1.2600
+  Steps to Goal:   24.0
+  Training Time:   0.21s
+  Learning Prog:   1.000
+
+Novelty Score:     0.470
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.20
+  open_door: +0.30
+  hit_hazard: -1.00
+  hit_obstacle: -1.00
+  step_penalty: -0.01
+  wall_bump: -0.10
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #18
+================================================================================
+
+ID:          9767cbbc
+Name:        zigzag_canyon_run
+Description: Navigate a zigzag canyon with moving hazards, colored doors, and keys while avoiding obstacles
+Status:      trained
+Created:     2026-02-06 20:09:01
+
+Grid Size:   12x12
+Max Steps:   150
+Obs Type:    full_grid
+Entities:    20 total
+  - door: 2
+  - goal: 1
+  - hazard: 2
+  - key: 2
+  - moving_obstacle: 1
+  - wall: 12
+
+Grid Layout:
+┌─────────────────────────┐
+│ · · · W · · · · W · · · │
+│ · A · W · · · · W · · · │
+│ · · · W · r · · W · · · │
+│ · · · W · · · · W · · · │
+│ · · · · H · · · · · · · │
+│ · · · · · R · · · · · · │
+│ · · · · · · H · · b · · │
+│ · · O · · · · · · · · · │
+│ · · · · · · · W · · · · │
+│ · · · · · · B W · · · · │
+│ · · · · · · · W · · X · │
+│ · · · · · · · W · · · · │
+└─────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.9200
+  Steps to Goal:   38.0
+  Training Time:   0.42s
+  Learning Prog:   1.000
+
+Novelty Score:     0.413
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.30
+  open_door: +0.20
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.10
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #19
+================================================================================
+
+ID:          4eca37bc
+Name:        temple_ruins_challenge
+Description: Navigate ancient temple ruins with moving hazards, collect keys to unlock colored doors, and reach the sacred goal
+Status:      trained
+Created:     2026-02-06 20:15:39
+
+Grid Size:   12x12
+Max Steps:   200
+Obs Type:    full_grid
+Entities:    20 total
+  - door: 2
+  - goal: 1
+  - hazard: 1
+  - key: 2
+  - moving_obstacle: 2
+  - wall: 12
+
+Grid Layout:
+┌─────────────────────────┐
+│ · · · W · · · · · · · · │
+│ · r · W · · · · · · X · │
+│ · · · W · · · · · · · · │
+│ · · · W · · W · O · · · │
+│ · · · · · · W · · · · · │
+│ H · · · R · W · · · · · │
+│ · · · · · · W · · W · · │
+│ · · · · · · · · · W · · │
+│ · · · · · O · B · W · · │
+│ · · · · · · · · · W · · │
+│ · A · · · · · · · · · b │
+│ · · · · · · · · · · · · │
+└─────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.4400
+  Steps to Goal:   51.0
+  Training Time:   0.40s
+  Learning Prog:   1.000
+
+Novelty Score:     0.375
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.20
+  open_door: +0.30
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.05
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #20
+================================================================================
+
+ID:          ed85b18f
+Name:        treasure_chamber_quest
+Description: Navigate through a treasure chamber with locked doors, collect keys, and avoid moving hazards to reach the ancient artifact
+Status:      trained
+Created:     2026-02-06 20:16:04
+
+Grid Size:   9x9
+Max Steps:   150
+Obs Type:    full_grid
+Entities:    20 total
+  - door: 2
+  - goal: 1
+  - hazard: 2
+  - key: 2
+  - moving_obstacle: 1
+  - wall: 12
+
+Grid Layout:
+┌───────────────────┐
+│ W · · · · · · · W │
+│ W A · · · · · · W │
+│ W · · · · · · · W │
+│ W r · · · · · H · │
+│ W · · · O · · · · │
+│ W · R · · · B · · │
+│ W · · · · · · · · │
+│ W · · b · H · X · │
+│ W · · · · · · · · │
+└───────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.0600
+  Steps to Goal:   24.0
+  Training Time:   0.07s
+  Learning Prog:   1.000
+
+Novelty Score:     0.382
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.30
+  open_door: +0.20
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.10
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #21
+================================================================================
+
+ID:          fec901cb
+Name:        ice_cave_rescue
+Description: Navigate treacherous ice caves with moving hazards, collect keys to unlock doors, and rescue the artifact
+Status:      trained
+Created:     2026-02-06 20:21:56
+
+Grid Size:   12x12
+Max Steps:   200
+Obs Type:    full_grid
+Entities:    20 total
+  - door: 2
+  - goal: 1
+  - hazard: 3
+  - key: 2
+  - moving_obstacle: 2
+  - wall: 10
+
+Grid Layout:
+┌─────────────────────────┐
+│ · · · W · · · · · · · · │
+│ · A · W · · · O · · · · │
+│ · · · W · H · · · · r · │
+│ · · · W · · · · · · · · │
+│ · · · W · · · · · · · · │
+│ · b · W · · · · · · · · │
+│ · · · · · B · · · · · · │
+│ · · H · · · W · · · · · │
+│ · · · · O · W · · H · · │
+│ · · · · · · W R · · · · │
+│ · · · · · · W · · · X · │
+│ · · · · · · · · · · · · │
+└─────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     1.4000
+  Steps to Goal:   40.0
+  Training Time:   0.73s
+  Learning Prog:   1.000
+
+Novelty Score:     0.377
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.30
+  open_door: +0.20
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.05
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #22
+================================================================================
+
+ID:          3341de42
+Name:        crystal_caverns_challenge
+Description: Navigate crystal caverns with patrolling guardians, collect gems to unlock gates, and reach the ancient crystal
+Status:      trained
+Created:     2026-02-08 19:35:14
+
+Grid Size:   12x12
+Max Steps:   200
+Obs Type:    full_grid
+Entities:    19 total
+  - door: 2
+  - goal: 1
+  - key: 2
+  - moving_obstacle: 1
+  - wall: 13
+
+Grid Layout:
+┌─────────────────────────┐
+│ · · · W · · · · · · · · │
+│ · · · W · · · · · · X · │
+│ · b · W · O · · · · · · │
+│ · · · W · · · · · · · · │
+│ · · · W · B · · · · · · │
+│ · · · W · · · · · · · · │
+│ · · · W · · · · W · · · │
+│ · · · · · · · · W · · · │
+│ · · · · · · R · W · · · │
+│ · · · · · · · · W · · · │
+│ · A · · · · · · W · r · │
+│ · · · · · · · · W · · · │
+└─────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     1.2200
+  Steps to Goal:   28.0
+  Training Time:   0.29s
+  Learning Prog:   1.000
+
+Novelty Score:     0.375
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.30
+  open_door: +0.20
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.05
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #23
+================================================================================
+
+ID:          cdf67182
+Name:        volcanic_labyrinth
+Description: Navigate a volcanic maze with moving lava flows, unlock magma doors with collected crystals, and reach the volcanic core
+Status:      trained
+Created:     2026-02-08 19:35:55
+
+Grid Size:   12x12
+Max Steps:   200
+Obs Type:    full_grid
+Entities:    20 total
+  - door: 2
+  - goal: 1
+  - hazard: 2
+  - key: 2
+  - moving_obstacle: 2
+  - wall: 11
+
+Grid Layout:
+┌─────────────────────────┐
+│ · · · W · · · · · · · · │
+│ · · · W · · · · · · X · │
+│ · r · W · · H · · · · · │
+│ · · · W · · · · · O · · │
+│ · · · W · R · · · · · · │
+│ · · · W · · · · · · · · │
+│ · · · · · · · · W · · · │
+│ · · · · · b · · W · B · │
+│ · · · · · · · · W · · · │
+│ · · · · · · O · W · · · │
+│ · A · · · · · · W · · · │
+│ · · · · · · · H · · · · │
+└─────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.1200
+  Steps to Goal:   118.0
+  Training Time:   0.46s
+  Learning Prog:   1.000
+
+Novelty Score:     0.320
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.20
+  open_door: +0.30
+  hit_hazard: -0.50
+  hit_obstacle: -0.40
+  step_penalty: -0.01
+  wall_bump: -0.05
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #24
+================================================================================
+
+ID:          490b8354
+Name:        spire_climb_challenge
+Description: Climb a treacherous spire with moving guardians, unlock gates with crystals, and reach the pinnacle
+Status:      trained
+Created:     2026-02-08 19:36:19
+
+Grid Size:   12x12
+Max Steps:   200
+Obs Type:    full_grid
+Entities:    20 total
+  - door: 2
+  - goal: 1
+  - hazard: 3
+  - key: 2
+  - moving_obstacle: 2
+  - wall: 10
+
+Grid Layout:
+┌─────────────────────────┐
+│ · · · · · · · · · · · X │
+│ · · · · · · · · · · · · │
+│ · · · · · O · · · · W · │
+│ · · · · · · · · B W · · │
+│ · · · · · · · · W H · · │
+│ · · · · R · · W · · · · │
+│ · · · · · · W H · · · · │
+│ · · b · · W · · · · · · │
+│ · · · · W · O · · · · · │
+│ r · · W · · · · · · · · │
+│ · W W H · · · · · · · · │
+│ A · · · · · · · · · · · │
+└─────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     1.1000
+  Steps to Goal:   18.0
+  Training Time:   0.17s
+  Learning Prog:   1.000
+
+Novelty Score:     0.455
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +10.00
+  collect_key: +2.00
+  open_door: +3.00
+  hit_hazard: -5.00
+  hit_obstacle: -5.00
+  step_penalty: -0.05
+  wall_bump: -0.10
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #25
+================================================================================
+
+ID:          1bbef9ab
+Name:        maze_of_shifting_sands
+Description: Navigate a desert maze with shifting sand hazards and patrolling guardians to reach the oasis
+Status:      trained
+Created:     2026-02-08 19:38:10
+
+Grid Size:   10x10
+Max Steps:   150
+Obs Type:    full_grid
+Entities:    20 total
+  - goal: 1
+  - hazard: 2
+  - moving_obstacle: 2
+  - wall: 15
+
+Grid Layout:
+┌─────────────────────┐
+│ W · · · · · · · · W │
+│ · · · · · · · · X · │
+│ · · W W W W W W · · │
+│ · · · · · · · · · · │
+│ · O · · H · · · · · │
+│ · · · · · H · · · · │
+│ · · · · · · · · O · │
+│ · · W W W W W · · · │
+│ · A · · · · · · · · │
+│ W · · · · · · · · W │
+└─────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.6600
+  Steps to Goal:   34.0
+  Training Time:   0.24s
+  Learning Prog:   1.000
+
+Novelty Score:     0.570
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  hit_hazard: -1.00
+  hit_obstacle: -1.00
+  step_penalty: -0.01
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #26
+================================================================================
+
+ID:          c2fef44e
+Name:        open_arena_traps
+Description: A large open arena with hazard tiles and moving obstacles. Choose between a short risky path or a long safe path to the goal.
+Status:      trained
+Created:     2026-02-08 23:28:47
+
+Grid Size:   18x18
+Max Steps:   300
+Obs Type:    egocentric
+Entities:    18 total
+  - goal: 1
+  - hazard: 15
+  - moving_obstacle: 2
+
+Grid Layout:
+┌─────────────────────────────────────┐
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · X · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · · H H H H H H H · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · O H · · · · │
+│ · · · · · O · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · H H H H H H H · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · · A · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+└─────────────────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.7200
+  Steps to Goal:   28.0
+  Training Time:   0.62s
+  Learning Prog:   1.000
+
+Novelty Score:     0.583
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  hit_hazard: -1.00
+  hit_obstacle: -1.00
+  step_penalty: -0.01
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #27
+================================================================================
+
+ID:          70fbea2a
+Name:        island_hopping_challenge
+Description: Navigate between hazard-surrounded islands using narrow bridges while avoiding moving obstacles to reach the distant goal
+Status:      trained
+Created:     2026-02-08 23:34:16
+
+Grid Size:   18x18
+Max Steps:   500
+Obs Type:    egocentric
+Entities:    23 total
+  - door: 1
+  - goal: 1
+  - hazard: 6
+  - key: 1
+  - moving_obstacle: 1
+  - wall: 13
+
+Grid Layout:
+┌─────────────────────────────────────┐
+│ H H · · · · · · · · · · · · · · · · │
+│ H · · · · · · · · · · · · · · · · · │
+│ · · A · · · · · · · · · · · · · · · │
+│ · · · r · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · W W · · · · · · · · · · · │
+│ · · · · · W · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · W W W · · · · · · · │
+│ · · · · · · · · W R W · · · · · · · │
+│ · · · · · · · · W W W W · · · · · · │
+│ · · · · · · · · · · W · · · · · · · │
+│ · · · · · · · · · · · · O · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · X · · │
+│ · · · · · · · · · · · · · · · · · H │
+│ · · · · · · · · · · · · · · · · H H │
+└─────────────────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.9400
+  Steps to Goal:   26.0
+  Training Time:   0.65s
+  Learning Prog:   1.000
+
+Novelty Score:     0.620
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.20
+  open_door: +0.30
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+  wall_bump: -0.02
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #28
+================================================================================
+
+ID:          c94e3ab6
+Name:        open_arena_traps
+Description: A large open arena with scattered hazard tiles and moving obstacles. The goal is visible but surrounded by danger, requiring precise navigation.
+Status:      trained
+Created:     2026-02-08 23:43:38
+
+Grid Size:   18x18
+Max Steps:   500
+Obs Type:    egocentric
+Entities:    17 total
+  - goal: 1
+  - hazard: 13
+  - moving_obstacle: 3
+
+Grid Layout:
+┌─────────────────────────────────────┐
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · X · │
+│ · · · · · · · · · · H · · · · · · · │
+│ · · · H · · · · · · · · · · · · · · │
+│ · · · · O · · · H · · · · · · · · · │
+│ · · · · · H · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · H · · · │
+│ · · · · · · · H · · · · · · · · · · │
+│ · · · · · · · · O · · · H · · · · · │
+│ · · · · · · · · · H · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · H · · · · · · │
+│ · · · · H · · · · · · · O · · · · · │
+│ · · · · · · · · · · · · · H · · · · │
+│ · · · · · · H · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · H · · │
+│ · A · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+└─────────────────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.4400
+  Steps to Goal:   56.0
+  Training Time:   1.10s
+  Learning Prog:   1.000
+
+Novelty Score:     0.407
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  hit_hazard: -1.00
+  hit_obstacle: -1.00
+  step_penalty: -0.01
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #29
+================================================================================
+
+ID:          90a77f04
+Name:        island_hopping_exploration
+Description: Navigate between hazard-surrounded islands using narrow bridges while avoiding moving obstacles to reach the distant goal
+Status:      trained
+Created:     2026-02-09 00:21:47
+
+Grid Size:   20x20
+Max Steps:   500
+Obs Type:    egocentric
+Entities:    11 total
+  - door: 2
+  - goal: 1
+  - key: 2
+  - moving_obstacle: 2
+  - wall: 4
+
+Grid Layout:
+┌─────────────────────────────────────────┐
+│ W · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · A · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · r · · · · · · · · · · · · · · · │
+│ · · · · · W · · · · · · · · · · · · · · │
+│ · · · · · · O · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · R · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · B · · · · · · · │
+│ · · · · · · · · · · · · · O · · · · · · │
+│ · · · · · · · · · · · · · · W · · · · · │
+│ · · · · · · · · · · · · · · · b · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · X · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · W │
+└─────────────────────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     1.4100
+  Steps to Goal:   39.0
+  Training Time:   0.64s
+  Learning Prog:   1.000
+
+Novelty Score:     0.603
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.30
+  open_door: +0.20
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #30
+================================================================================
+
+ID:          7ba5bd68
+Name:        concentric_rings_challenge
+Description: Navigate through 4 concentric rings with gaps on different sides, avoiding hazards and moving obstacles while collecting keys to unlock doors
+Status:      trained
+Created:     2026-02-09 00:34:48
+
+Grid Size:   25x25
+Max Steps:   500
+Obs Type:    egocentric
+Entities:    13 total
+  - door: 3
+  - goal: 1
+  - hazard: 4
+  - key: 3
+  - moving_obstacle: 2
+
+Grid Layout:
+┌───────────────────────────────────────────────────┐
+│ · · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · A · · · · · · · · · · · · · · · · · · · · r · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · H · · · · · · · · · · · · · H · · · · · │
+│ · · · · · · · · · · · · R · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · O · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · X · · · · · B · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · O · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · G · · · · · · · · · · · · │
+│ · · · · · H · · · · · · · · · · · · · H · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · b · │
+│ · · g · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · · │
+└───────────────────────────────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     9.5600
+  Steps to Goal:   22.0
+  Training Time:   0.27s
+  Learning Prog:   1.000
+
+Novelty Score:     0.327
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +10.00
+  collect_key: +2.00
+  open_door: +3.00
+  hit_hazard: -5.00
+  hit_obstacle: -3.00
+  step_penalty: -0.02
+  wall_bump: -0.10
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #31
+================================================================================
+
+ID:          fcc09239
+Name:        minefield_navigation
+Description: Navigate an open minefield with scattered hazards and patrolling obstacles to reach the distant goal
+Status:      trained
+Created:     2026-02-09 01:37:52
+
+Grid Size:   18x18
+Max Steps:   200
+Obs Type:    egocentric
+Entities:    18 total
+  - goal: 1
+  - hazard: 12
+  - moving_obstacle: 3
+  - wall: 2
+
+Grid Layout:
+┌─────────────────────────────────────┐
+│ W · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · X · │
+│ · · · · · · · · · · · H · · · · · · │
+│ · · · · · H · · · · · · · · · · · · │
+│ · · · · · · · · · · · · O · · · · · │
+│ · · · · · · · · H · · · · · · · · · │
+│ · · · · · · H · · · · · · · · · · · │
+│ · · · · · · · · · · · · H · · · · · │
+│ · · · · · · · · O · · · · · · H · · │
+│ · · · · H · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · H · · · · │
+│ · · · · · · · · · H · · · · · · · · │
+│ · · · H · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · H · · · │
+│ · · · · O · · H · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · │
+│ · A · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · W │
+└─────────────────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.3100
+  Steps to Goal:   69.0
+  Training Time:   0.65s
+  Learning Prog:   1.000
+
+Novelty Score:     0.537
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  hit_hazard: -1.00
+  hit_obstacle: -1.00
+  step_penalty: -0.01
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #32
+================================================================================
+
+ID:          577650ce
+Name:        concentric_patience_rings
+Description: Navigate 3 concentric rings with gaps on different sides. A moving obstacle patrols the critical path, requiring patience to time passage.
+Status:      trained
+Created:     2026-02-09 02:08:21
+
+Grid Size:   20x20
+Max Steps:   300
+Obs Type:    egocentric
+Entities:    2 total
+  - goal: 1
+  - moving_obstacle: 1
+
+Grid Layout:
+┌─────────────────────────────────────────┐
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · A · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · O · · · · │
+│ · · · · · · · · · · X · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · │
+└─────────────────────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.6200
+  Steps to Goal:   38.0
+  Training Time:   3.21s
+  Learning Prog:   1.000
+
+Novelty Score:     0.355
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+
+Termination: reach_goal, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #33
+================================================================================
+
+ID:          7be8f0a0
+Name:        concentric_rings_tradeoff
+Description: Four concentric rings with alternating gaps create a maze. Two paths exist: a short hazardous route and a long safe route with moving obstacles.
+Status:      trained
+Created:     2026-02-10 15:52:49
+
+Grid Size:   24x24
+Max Steps:   500
+Obs Type:    egocentric
+Entities:    7 total
+  - door: 2
+  - goal: 1
+  - key: 2
+  - moving_obstacle: 2
+
+Grid Layout:
+┌─────────────────────────────────────────────────┐
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · A · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · r · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · b · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · O · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · R · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · B · · · X · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · O · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+│ · · · · · · · · · · · · · · · · · · · · · · · · │
+└─────────────────────────────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     0.6000
+  Steps to Goal:   50.0
+  Training Time:   2.26s
+  Learning Prog:   1.000
+
+Novelty Score:     0.302
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.10
+  open_door: +0.20
+  hit_hazard: -0.50
+  hit_obstacle: -0.30
+  step_penalty: -0.01
+  wall_bump: -0.05
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+ENVIRONMENT #34
+================================================================================
+
+ID:          d4ce2e07
+Name:        nested_puzzle_box
+Description: Navigate three nested layers with sequential key-door puzzles to reach the goal
+Status:      trained
+Created:     2026-02-10 16:32:10
+
+Grid Size:   15x15
+Max Steps:   300
+Obs Type:    full_grid
+Entities:    73 total
+  - door: 3
+  - goal: 1
+  - hazard: 2
+  - key: 3
+  - moving_obstacle: 1
+  - wall: 63
+
+Grid Layout:
+┌───────────────────────────────┐
+│ W W W W W W W W W W W W W W W │
+│ W A · · · · · · · · · · · · W │
+│ W · · · · r · · · · · · · · W │
+│ W · · H · · · · · · · H · · W │
+│ W · · · · · · · · · · · · · W │
+│ W · · · · · · R · · · · · · W │
+│ W · · · · · · W · · · · · · W │
+│ W · · · · · · W · O · · · B W │
+│ W · · · · · · W · · · · · · W │
+│ W · · · · · · W · · · · · · W │
+│ W · · · · · · W · b · · · · W │
+│ W · · · · · · W · · · g · · W │
+│ W · · · · · · W · · · · · · W │
+│ W · · · · · · G · · · · · X W │
+│ W W W W W W W W W W W W W W W │
+└───────────────────────────────┘
+(A=Agent X=Goal W=Wall H=Hazard O=Obstacle r/b/g/y=Keys R/B/G/Y=Doors)
+
+Validation:  PASSED
+
+Training Metrics:
+  Success Rate:    100.0%
+  Mean Reward:     1.4600
+  Steps to Goal:   24.0
+  Training Time:   0.32s
+  Learning Prog:   1.000
+
+Novelty Score:     0.477
+Difficulty Est:    0.000
+
+Reward Rules:
+  reach_goal: +1.00
+  collect_key: +0.20
+  open_door: +0.10
+  hit_hazard: -0.50
+  hit_obstacle: -0.50
+  step_penalty: -0.01
+
+Termination: reach_goal, hit_hazard, hit_obstacle, max_steps
+
+================================================================================
+END OF LOG
+================================================================================
